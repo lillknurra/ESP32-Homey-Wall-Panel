@@ -13,10 +13,11 @@ on branch `main`. Determine its location with
 archived reserve checkout is not a default source for new tasks. On the audited
 operator machine, the canonical checkout is `/Users/petter/GitHub/ESP32-Homey-Wall-Panel` and the archived
 reserve is `/Users/petter/Archives/ESP32-Homey-Wall-Panel/GitHub_Archive_20261028/Reserve-Worktree/ESP32-Homey-Wall-Panel-Current`. Verify the actual branch, HEAD, remote tracking
-state and worktree against `docs/handoff/HANDOFF.md` before work.
+state and worktree against the current task and relevant accepted evidence in
+`docs/STATUS.md` before work; reconcile conflicts before proceeding.
 
-Every patch defines purpose, non-goals, base branch and commit, expected files,
-design decisions, validation, completion criteria, rollback, and next work.
+Every bounded task defines purpose, non-goals, base branch and commit, expected files,
+design decisions, validation, completion criteria, rollback, and any proposed next work (not authorization).
 
 Keep evidence classes separate: documentation, build, runtime, integration,
 protocol, firmware, hardware, synchronization, packaging, and measurement.

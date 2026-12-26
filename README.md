@@ -4,7 +4,9 @@ ESP-IDF firmware for an ESP32-S3 based wall panel intended to integrate with Hom
 
 ## Current status
 
-Patch 001 establishes the repository, documentation, validation workflow, and a minimal buildable ESP-IDF application. Hardware selection, display stack, input devices, networking, provisioning, Homey protocol, enclosure, and power architecture remain intentionally undecided.
+The source and physical installation are separate; see [STATUS](docs/STATUS.md)
+for the last recorded installed app, OTA limitations and unresolved physical
+verification. Git is the factual source for the live main ref.
 
 ## Prerequisites
 
@@ -24,11 +26,8 @@ idf.py build
 
 ## Repository workflow
 
-Read in this order:
-
-1. `AGENTS.md`
-2. `PROJECT_INSTRUCTIONS.md`
-3. `prompts/START_PROMPT.md`
-4. `docs/handoff/MASTER_INDEX.md`
-
-Non-trivial work follows the patch lifecycle documented in `AGENTS.md`.
+Read [AGENTS.md](AGENTS.md), the active task and relevant [DEVELOPMENT.md](DEVELOPMENT.md)
+sections. Consult [project instructions](PROJECT_INSTRUCTIONS.md) and relevant
+validation/design evidence for firmware, device, OTA or Homey work.
+Historical handoff remains available but is not mandatory startup context.
+Build instructions are offline only and never authorize flash or device access.

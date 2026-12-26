@@ -1,5 +1,11 @@
 # AI Memory
 
+> **Historical evidence — frozen at Project-Template 2.2 migration.** For current
+> workflow use [AGENTS](../../AGENTS.md) and [DEVELOPMENT](../../DEVELOPMENT.md);
+> recorded external state is summarized in [STATUS](../STATUS.md). The original
+> text below is retained for scoped evidence, not routine reading or authorization.
+> Older current/next/active labels refer to their historical context.
+
 GitHub and `docs/handoff/` own durable project state.
 
 - Project: `ESP32 Homey Wall Panel`

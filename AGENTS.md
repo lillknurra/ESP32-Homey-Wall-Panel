@@ -1,140 +1,116 @@
-# Agent Instructions
+# Agent instructions — ESP32 Homey Wall Panel
 
-Use conservative, evidence-driven, patch-based engineering. Preserve verified behavior and prefer small, traceable, reversible changes.
+Conservative, evidence-driven engineering; adapted from Project-Template 2.2.
+Project safety rules override generic template guidance.
 
-## Session start and document ownership
+## Start and scope
 
-Read `prompts/START_PROMPT.md`, then follow the official reading order in `docs/handoff/MASTER_INDEX.md`. `PROJECT_INSTRUCTIONS.md` owns permanent project constraints. `docs/handoff/HANDOFF.md` is the authoritative project-status and resume point; supporting architecture, workflow, history and evidence documents own their respective details.
+- Git is authoritative for source and history. The current operator-authorized
+  task/issue and PR own scope and progress; [STATUS](docs/STATUS.md) owns
+  recorded external installation identities and unresolved blockers, not Git refs.
+- Read this file, the active task/issue and relevant sections of
+  [DEVELOPMENT.md](DEVELOPMENT.md). Read STATUS for device/build/OTA/Homey work.
+  Consult [PROJECT_INSTRUCTIONS.md](PROJECT_INSTRUCTIONS.md), the
+  [validation workflow](docs/development/VALIDATION_WORKFLOW.md) and relevant
+  architecture/OTA evidence before work in those domains. Do not load historical
+  handoff, index, scratchpad or patch notes by default.
+- Verify repository root, actual branch, HEAD, upstream, remote main and worktree
+  before edits. The canonical operator checkout is the verified main checkout;
+  isolated task branches/worktrees are permitted, archived reserve worktrees are
+  not development sources. Protect user changes. Stop on ambiguous scope,
+  authorization or conflicting baseline/evidence; report the exact discrepancy and
+  reconcile from actual Git and accepted evidence, never guess. Never reset user changes, force-push or rewrite
+  published history.
+- Work on one bounded purpose with scope, non-goals, expected paths, validation,
+  completion and rollback. No unrelated refactoring or automatic follow-up.
 
-Before continuing any work, verify the actual Git branch, HEAD, remote tracking state and worktree. Compare them with HANDOFF. Stop if they conflict; never infer Git state from documentation or chat.
+## Agent routing and token budget
 
-The canonical development checkout is the verified repository checkout on
-`main`. Determine its location with `git rev-parse --show-toplevel`; do not
-rely on a path copied from another machine. Archived reserve worktrees are not
-development worktrees or default sources for new tasks. Verify live Git state
-and the current handoff before every task. On the audited operator machine, the
-canonical checkout is `/Users/petter/GitHub/ESP32-Homey-Wall-Panel`; the
-archived reserve is
-`/Users/petter/Archives/ESP32-Homey-Wall-Panel/GitHub_Archive_20261028/Reserve-Worktree/ESP32-Homey-Wall-Panel-Current`.
+- Default to one lightweight primary agent (orchestrator), low reasoning. Use
+  the configured routine agent only when independent bounded documentation,
+  Git metadata or repeatable checks benefit from separate context.
+- Ordinary isolated implementation stays lightweight. Delegate only independent,
+  non-overlapping work with concise evidence and at most two concurrent threads.
+  Use the stronger specialist only for difficult cross-component, security,
+  authentication, physical-control, OTA or architecture analysis/review.
+  Escalate the subtask, not the whole orchestrator. Delegation adds tokens and
+  never grants authority. If a configured model is unavailable, choose the
+  simplest available equivalent without weakening safety or review.
+- Read only the necessary files, reuse accepted checks only when relevant
+  inputs/identity match, avoid repeated logs/history scans, parallelize safe
+  independent read-only checks when useful and keep outputs concise.
 
-## Source, build, runtime and device boundaries
+## Non-negotiable project gates
 
-- The Git repository is authoritative for source. Documentation records intent; accepted validation evidence determines only the evidence class it actually proves.
-- Keep source, build, runtime, integration, protocol, firmware, hardware, synchronization, packaging and measurement evidence distinct. A build does not prove runtime or hardware behavior.
-- Verify the documented ESP-IDF `v6.0.1` toolchain before build or flash. Flashing, serial capture and device operations are separate gated phases and require the applicable current operator authorization and accepted inputs.
-- Homey communication is Internet/Athom API only. Local/LAN/PAT fallback and implicit browser login are forbidden. Do not perform Homey operations unless the current task explicitly authorizes the exact operation.
+- Waveshare ESP32-S3-Touch-LCD-4B, ESP32-S3-WROOM-1-N16R8; verify ESP-IDF
+  v6.0.1 from `~/GitHub/esp-idf-v6.0.1` before build or flash. No invented hardware
+  parameters or unapproved toolchain changes.
+- `MANUAL_BOOT_BUTTON_USE=ABSOLUTELY_FORBIDDEN`: never press, request, suggest or
+  use manual BOOT or perform/instruct manual reset. Only independently verified automatic
+  ROM-entry/reset may be considered under exact current authorization; USB
+  reconnect and power cycling also require explicit approval.
+- Source/build/test approval is not device authorization. Flash, serial/device
+  access (including read-only), NVS read/write, provisioning, erase/reset/reboot,
+  Homey reads/mutations, capability commands, commissioning, guard clearing,
+  actuator movement, OTA publication/activation/migration/rollback and production
+  deployment require their own explicit bounded current authorization and
+  accepted inputs. Stop before any unapproved action.
+- Homey communication is Internet/Athom API only. Local/LAN/PAT fallback
+  and implicit browser login are forbidden. Any explicit browser login, OAuth
+  or settings-store change and persistent credential write/refresh require
+  bounded approval and project policy. Preserve identity, fresh snapshot, capability/alias,
+  explicit user action, durable motion guard, confirmation and fail-closed gates.
+  Compiled arm flags, offline tests and prior READY are not physical permission.
+- Keep secrets, credentials, Wi-Fi details, tokens, private device/capability
+  IDs, binding/provisioning material and sensitive logs out of Git/PRs/command
+  output. Sanitize evidence; production signing keys stay outside Git.
+- OTA is critical: consult the exact accepted OTA design and STATUS first.
+  Preserve signed image/manifest identity, verified TLS, release sequence,
+  partition geometry, backup/NVS and recovery/rollback policies. Test-key
+  artifacts are never production firmware. No automatic release or deploy.
+- Never flash without all applicable local gates PASS and approved frozen
+  source/tree, BIN digest/size, exact target/range and verification plan.
+  Independent image verification is distinct from observed runtime. No manual
+  BOOT/reset, extra attempts or implicit recovery. Follow the detailed validation
+  and operator packaging rules.
 
-## Git and patch rules
+## Quality, authorization and finish
 
-- Use one logical purpose per patch and commit. Audit the baseline, define scope and non-goals, validate the exact local files, inspect the full diff, stage exact paths, and inspect staged names, statistics and diff before committing.
-- Do not rewrite published history, merge, push or open a PR unless explicitly authorized for that action. Verify remote state before claiming publication or completion.
-- Follow the repository patch workflow and preserve failed evidence. Do not create follow-up bookkeeping patches solely to record a self-finalizing documentation patch's own merge.
+- Keep documentation, packaging, static source, host test, build, firmware,
+  runtime, integration, protocol, hardware, synchronization and measurement
+  evidence distinct: PASS / FAIL / INCONCLUSIVE / NOT RUN. Preserve failed
+  evidence; fail closed at the first failure where specified. COMPLETE only
+  when every required gate passes, including required remote verification.
+  Analyze failure evidence before proposing a fix: distinguish validator/syntax,
+  build, hash and packaging failure from implementation failure. State unknowns,
+  limitations and assumptions.
+- Inspect full diff, exact staged paths/statistics, whitespace and sensitive data;
+  stage exact paths only. Commit, push and PR creation require explicit approval
+  (may be granted together). Verify remote head after push. Merge and release
+  require separate owner approval after review and required checks; deployment
+  and physical/external operations remain separate. No external writes or
+  destructive Git actions beyond exact current authorization; permission expires
+  when the bounded gate ends and never carries over. Never bypass protection.
+- Use one coherent branch/PR for substantive changes; no compulsory patch
+  numbers or post-merge bookkeeping patches. Small docs-only corrections may
+  still use explicitly approved normal fast-forward main publication; never
+  use that exception for code, security rules or physical/OTA/Homey changes.
+  If a direct main push is rejected, stop; never bypass protection.
+- Report changed files, actual evidence, risks, source/artifact hashes when
+  relevant, and next decision. No follow-up starts without current approval.
 
-## Documentation-only publication
+## ChatGPT ↔ Codex
 
-Simple documentation changes may go directly to `main` without a separate Patch,
-feature branch or pull request. This includes Scratchpad/checklists, current state,
-handoff, roadmap, corrections and COMPLETE/SKIPPED/DEFERRED/PENDING status updates.
-
-- Verify the Git baseline and protect existing work, using an isolated clean
-  worktree when needed. Only documentation may change under this exception.
-- Review the complete diff and privacy, stage exact paths and create one clear
-  documentation commit. Push to `main` requires explicit authorization for the
-  current task; use a normal fast-forward push only.
-- Never force-push or bypass branch protection. If direct push is rejected, stop.
-- The normal controlled development process still applies to functional code,
-  security-critical changes, NVS, OTA, Homey control and firmware. Describing a
-  future feature in a roadmap does not authorize implementing or operating it.
-
-## Security and privacy
-
-- Never commit secrets, credentials, tokens, Wi-Fi details, raw private device identifiers or device-specific provisioning values. Keep credentials out of command output and shared evidence; sanitize logs and reports before sharing.
-- Treat OAuth, settings stores, tokens, Homey state and device provisioning as protected data. Do not write or refresh persistent credentials, start browser login, use local/LAN/PAT fallback, or mutate Homey unless an explicit, bounded authorization and project policy permit it.
-
-## Operator and write gates
-
-- Do not perform external writes, device/NVS/flash/serial operations, Homey mutations, commits, merges or pushes beyond the user's explicit authorization. Keep operator actions separate from local validation and provide exact commands, expected results and evidence requirements when an operator gate is needed.
-- Never promote `FAIL`, `INCONCLUSIVE` or `NOT RUN` to `PASS`. Use `PASS` only for the named gate supported by accepted evidence. Use `COMPLETE` only when every required workflow gate has passed and any required remote verification is complete.
-- State assumptions, risks, unknowns and validation status. Analyze supplied failure evidence before proposing a correction; distinguish validator, syntax, build, hash and packaging failures from implementation failures.
-- When an operator must act, give copy/paste instructions, explicit pass/fail criteria and the exact evidence to return; end each work step with a complete `## Nästa prompt` continuation block.
-## Execution efficiency
-
-- Do not re-read files that have already been inspected unless they changed.
-- Do not rerun passing tests unless code affecting them changed.
-- Prefer targeted searches over repository-wide scans.
-- Inspect the minimum source set necessary for the current task.
-- Do not investigate historical patches unless directly relevant.
-- Run independent read-only checks in parallel where supported.
-- Keep terminal output concise.
-- Do not repeat previously established evidence.
-
-## ChatGPT ↔ Codex handoff
-
-`CHATGPT_CODEX_HANDOFF_MODE=MANUAL_COPY_PASTE`
-
-### Roles
-
-**ChatGPT**
-
-- Analyzes source code, logs, tests and validation evidence.
-- Separates confirmed root causes from hypotheses.
-- Evaluates risks and defines technical patch scope together with the operator.
-- Prepares complete task prompts for VS Code Codex.
-- Recommends a Codex model, reasoning level, approximate token burden and
-  conditions for escalating the work.
-- Reviews Codex results before recommending the next step.
-- Does not treat Codex-generated continuation prompts as automatic instructions.
-
-**VS Code Codex**
-
-- Implements only explicitly scoped changes.
-- Writes and runs tests, and builds firmware when required by the authorized
-  task.
-- Reviews complete and staged Git diffs.
-- Creates local commits only within the authorized scope.
-- Reports results, evidence, remaining risks, hashes and changed files.
-- May suggest a subsequent task but does not start it autonomously.
-- Stops at the task's defined authorization boundary.
-
-**Operator**
-
-- Agrees technical direction together with ChatGPT.
-- Transfers prompts to Codex and returns Codex results to ChatGPT.
-- Executes physical operations.
-- Explicitly authorizes flashing, publication, PR creation, merging and other
-  protected actions.
-- Does not implicitly delegate authorization through a previous prompt.
-
-### Default development cycle
-
-ChatGPT analysis and patch definition → operator agreement → ChatGPT task prompt
-for Codex → Codex implementation and tests → operator returns the result →
-ChatGPT review → next decision.
-
-This is the default process unless the operator explicitly chooses another
-workflow for an individual task.
-
-- ChatGPT provides the complete next task prompt under `## Nästa prompt`.
-- The operator manually copies that prompt into Codex.
-- Codex performs the task and returns its result in the Codex chat.
-- The operator manually copies the Codex result back to ChatGPT.
-- `.codex-handoff/NEXT_TASK.md` is `DEPRECATED / DO_NOT_USE_AUTOMATICALLY`.
-- `.codex-handoff/LAST_RESULT.md` is `DEPRECATED / DO_NOT_USE_AUTOMATICALLY`.
-- Do not automatically read or write those files, require them to be current or
-  present, or use `Codex: Run NEXT_TASK` / `run-next.sh` as the normal workflow.
-  Read or use either file only when the current user prompt explicitly requests
-  it.
-- Verify actual Git state before work. Git is the factual source for current
-  state; if it conflicts with a handoff document, report the exact discrepancy
-  and stop until it is reconciled.
-- Stop before an action requiring operator authorization unless the exact,
-  bounded authorization is present in the current user prompt. This includes
-  firmware flash; serial work beyond explicitly authorized transport; NVS
-  read/write; Homey mutation or device/capability command; provisioning;
-  erase/reset/reboot/power cycle; destructive Git actions; push, PR or merge.
-  Authorization never carries over from a previous task and expires when its
-  bounded gate ends.
-- Never write raw tokens, credentials, private Homey/device/capability IDs or
-  private binding material to tracked files or shared evidence.
-- Reuse passing validation only when relevant source identity is unchanged. If a
-  task defines sequential fail-closed validation, stop at its first failure.
+The default remains manual copy/paste (`CHATGPT_CODEX_HANDOFF_MODE=MANUAL_COPY_PASTE`):
+ChatGPT analyzes evidence and scopes tasks with the operator, separates proven
+causes from hypotheses and reviews Codex results. Codex implements/tests only
+within scope in the verified checkout; the operator manually transfers prompts
+and results, decides and performs/authorizes protected physical operations.
+Use the active issue/task and PR summary rather than duplicated handoff files.
+When an operator step is needed, provide complete copy/paste commands (no shell
+heredocs), expected result, pass/fail criteria, exact evidence to return and a
+`## Nästa prompt` block with model, reasoning level, approximate token burden
+and escalation criteria. Codex continuation text is a suggestion, not approval.
+A different workflow needs explicit operator choice. The old
+`.codex-handoff/NEXT_TASK.md` and `.codex-handoff/LAST_RESULT.md` are deprecated:
+do not automatically read/write/use them or related run-next launchers.
