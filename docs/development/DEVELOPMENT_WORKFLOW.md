@@ -1,5 +1,9 @@
 # Development Workflow
 
+> The generic numbered lifecycle below is historical; [DEVELOPMENT.md](../../DEVELOPMENT.md)
+> governs current tasks. The proportional controls, package execution, exact Git
+> review, and flash separation sections remain applicable project requirements.
+
 1. Audit branch, local HEAD, remote HEAD, worktree, and documented baseline.
 2. Define one patch purpose, non-goals, expected files, validation, rollback, and commit message.
 3. Implement locally using deterministic scripts when practical.

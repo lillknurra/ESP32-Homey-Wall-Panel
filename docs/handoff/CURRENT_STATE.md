@@ -1,5 +1,11 @@
 # Current State
 
+> **Historical evidence — frozen at Project-Template 2.2 migration.** For current
+> workflow use [AGENTS](../../AGENTS.md) and [DEVELOPMENT](../../DEVELOPMENT.md);
+> recorded external state is summarized in [STATUS](../STATUS.md). The original
+> text below is retained for scoped evidence, not routine reading or authorization.
+> Older current/next/active labels refer to their historical context.
+
 ## Current physical state — Patch120C app image verified; Wi-Fi provisioning success not verified — 2026-11-14
 
 Patch120C is the currently reported installed application. The retained sanitized installation evidence `PATCH120C_APP_ONLY_FLASH_EVIDENCE_20261114.zip` (SHA-256 `c4b17775f190cfb0e451ca2856ad4db0f5dd65ad1710f9e063326eabc22ac9ed`) passes ZIP integrity and its internal checksum for `report.txt`. It records source commit `0f346d7666ebbc415c7d72ead57d9c2dc762ee35`, tree `5e99308e40c035d7d24b3fd2084fc182e35323f2`, and the frozen application BIN SHA-256 `95ab59747d0f3a44ae8b8f153f10b13ffb9ad0e9a426c1897e141cf03e7f188a` (1,817,872 bytes) written at `0x10000`. The report records one app-only write attempt, but its command-session exit status was not retained and is `UNKNOWN`; independent full-image `verify-flash` passed with exit 0, and the automatic watchdog reset passed with exit 0. No manual BOOT operation, bootloader/partition-table write, or explicit NVS write/erase was reported. The app write necessarily targets sectors in its application range. Full-flash backup was waived. The installation evidence did not observe normal app startup.

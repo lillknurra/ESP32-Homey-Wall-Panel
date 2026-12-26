@@ -1,0 +1,9 @@
+# Keep the primary agent (orchestrator) lightweight by default.
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+
+[agents]
+# Routine delegated work stays on the same lightweight model.
+default_subagent_model = "gpt-6-luna"
+default_subagent_reasoning_effort = "low"
+max_concurrent_threads_per_session = 2
